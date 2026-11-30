@@ -9,66 +9,50 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as WeatherRouteImport } from './routes/weather'
-import { Route as PredictRouteImport } from './routes/predict'
-import { Route as FeaturesRouteImport } from './routes/features'
-import { Route as CropsRouteImport } from './routes/crops'
-import { Route as ContactRouteImport } from './routes/contact'
-import { Route as AssistantRouteImport } from './routes/assistant'
-import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AuthSellerRegisterRouteImport } from './routes/auth.seller-register'
-import { Route as AuthSellerLoginRouteImport } from './routes/auth.seller-login'
-import { Route as AuthResetPasswordRouteImport } from './routes/auth.reset-password'
-import { Route as AuthForgotPasswordRouteImport } from './routes/auth.forgot-password'
-import { Route as AuthBuyerRegisterRouteImport } from './routes/auth.buyer-register'
-import { Route as AuthBuyerLoginRouteImport } from './routes/auth.buyer-login'
-import { Route as ApiChatRouteImport } from './routes/api/chat'
-import { Route as ApiCaptureAnalyzeRouteImport } from './routes/api/capture-analyze'
-import { Route as AuthenticatedMarketplaceRouteImport } from './routes/_authenticated/marketplace'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AssistantRouteImport } from './routes/assistant'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CropsRouteImport } from './routes/crops'
+import { Route as FeaturesRouteImport } from './routes/features'
+import { Route as PredictRouteImport } from './routes/predict'
+import { Route as WeatherRouteImport } from './routes/weather'
 import { Route as AuthenticatedHistoryRouteImport } from './routes/_authenticated/history'
-import { Route as AuthenticatedSellerSettingsRouteImport } from './routes/_authenticated/seller.settings'
-import { Route as AuthenticatedSellerProductsRouteImport } from './routes/_authenticated/seller.products'
-import { Route as AuthenticatedSellerOrdersRouteImport } from './routes/_authenticated/seller.orders'
-import { Route as AuthenticatedSellerInventoryRouteImport } from './routes/_authenticated/seller.inventory'
-import { Route as AuthenticatedSellerDashboardRouteImport } from './routes/_authenticated/seller.dashboard'
-import { Route as AuthenticatedSellerAnalyticsRouteImport } from './routes/_authenticated/seller.analytics'
-import { Route as AuthenticatedSellerAddProductRouteImport } from './routes/_authenticated/seller.add-product'
-import { Route as AuthenticatedMarketSellRouteImport } from './routes/_authenticated/market.sell'
-import { Route as AuthenticatedMarketBuyRouteImport } from './routes/_authenticated/market.buy'
-import { Route as AuthenticatedBuyerWishlistRouteImport } from './routes/_authenticated/buyer.wishlist'
-import { Route as AuthenticatedBuyerSettingsRouteImport } from './routes/_authenticated/buyer.settings'
-import { Route as AuthenticatedBuyerOrdersRouteImport } from './routes/_authenticated/buyer.orders'
-import { Route as AuthenticatedBuyerDashboardRouteImport } from './routes/_authenticated/buyer.dashboard'
-import { Route as AuthenticatedBuyerCartRouteImport } from './routes/_authenticated/buyer.cart'
+import { Route as AuthenticatedMarketplaceRouteImport } from './routes/_authenticated/marketplace'
+import { Route as ApiCaptureAnalyzeRouteImport } from './routes/api/capture-analyze'
+import { Route as ApiChatRouteImport } from './routes/api/chat'
+import { Route as AuthBuyerLoginRouteImport } from './routes/auth.buyer-login'
+import { Route as AuthBuyerRegisterRouteImport } from './routes/auth.buyer-register'
+import { Route as AuthForgotPasswordRouteImport } from './routes/auth.forgot-password'
+import { Route as AuthResetPasswordRouteImport } from './routes/auth.reset-password'
+import { Route as AuthSellerLoginRouteImport } from './routes/auth.seller-login'
+import { Route as AuthSellerRegisterRouteImport } from './routes/auth.seller-register'
 import { Route as AuthenticatedBuyerBrowseRouteImport } from './routes/_authenticated/buyer.browse'
-import { Route as AuthenticatedMarketOrderIdRouteImport } from './routes/_authenticated/market.order.$id'
-import { Route as AuthenticatedMarketCheckoutIdRouteImport } from './routes/_authenticated/market.checkout.$id'
+import { Route as AuthenticatedBuyerCartRouteImport } from './routes/_authenticated/buyer.cart'
+import { Route as AuthenticatedBuyerDashboardRouteImport } from './routes/_authenticated/buyer.dashboard'
+import { Route as AuthenticatedBuyerOrdersRouteImport } from './routes/_authenticated/buyer.orders'
+import { Route as AuthenticatedBuyerSettingsRouteImport } from './routes/_authenticated/buyer.settings'
+import { Route as AuthenticatedBuyerWishlistRouteImport } from './routes/_authenticated/buyer.wishlist'
+import { Route as AuthenticatedMarketBuyRouteImport } from './routes/_authenticated/market.buy'
+import { Route as AuthenticatedMarketSellRouteImport } from './routes/_authenticated/market.sell'
+import { Route as AuthenticatedSellerAddProductRouteImport } from './routes/_authenticated/seller.add-product'
+import { Route as AuthenticatedSellerAnalyticsRouteImport } from './routes/_authenticated/seller.analytics'
+import { Route as AuthenticatedSellerDashboardRouteImport } from './routes/_authenticated/seller.dashboard'
+import { Route as AuthenticatedSellerInventoryRouteImport } from './routes/_authenticated/seller.inventory'
+import { Route as AuthenticatedSellerOrdersRouteImport } from './routes/_authenticated/seller.orders'
+import { Route as AuthenticatedSellerProductsRouteImport } from './routes/_authenticated/seller.products'
+import { Route as AuthenticatedSellerSettingsRouteImport } from './routes/_authenticated/seller.settings'
 import { Route as AuthenticatedBuyerProductIdRouteImport } from './routes/_authenticated/buyer.product.$id'
+import { Route as AuthenticatedMarketCheckoutIdRouteImport } from './routes/_authenticated/market.checkout.$id'
+import { Route as AuthenticatedMarketOrderIdRouteImport } from './routes/_authenticated/market.order.$id'
 
-const WeatherRoute = WeatherRouteImport.update({
-  id: '/weather',
-  path: '/weather',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PredictRoute = PredictRouteImport.update({
-  id: '/predict',
-  path: '/predict',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FeaturesRoute = FeaturesRouteImport.update({
-  id: '/features',
-  path: '/features',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CropsRoute = CropsRouteImport.update({
-  id: '/crops',
-  path: '/crops',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ContactRoute = ContactRouteImport.update({
-  id: '/contact',
-  path: '/contact',
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AssistantRoute = AssistantRouteImport.update({
@@ -76,54 +60,35 @@ const AssistantRoute = AssistantRouteImport.update({
   path: '/assistant',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
-  id: '/_authenticated',
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const CropsRoute = CropsRouteImport.update({
+  id: '/crops',
+  path: '/crops',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthSellerRegisterRoute = AuthSellerRegisterRouteImport.update({
-  id: '/auth/seller-register',
-  path: '/auth/seller-register',
+const FeaturesRoute = FeaturesRouteImport.update({
+  id: '/features',
+  path: '/features',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthSellerLoginRoute = AuthSellerLoginRouteImport.update({
-  id: '/auth/seller-login',
-  path: '/auth/seller-login',
+const PredictRoute = PredictRouteImport.update({
+  id: '/predict',
+  path: '/predict',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthResetPasswordRoute = AuthResetPasswordRouteImport.update({
-  id: '/auth/reset-password',
-  path: '/auth/reset-password',
+const WeatherRoute = WeatherRouteImport.update({
+  id: '/weather',
+  path: '/weather',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthForgotPasswordRoute = AuthForgotPasswordRouteImport.update({
-  id: '/auth/forgot-password',
-  path: '/auth/forgot-password',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthBuyerRegisterRoute = AuthBuyerRegisterRouteImport.update({
-  id: '/auth/buyer-register',
-  path: '/auth/buyer-register',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthBuyerLoginRoute = AuthBuyerLoginRouteImport.update({
-  id: '/auth/buyer-login',
-  path: '/auth/buyer-login',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiChatRoute = ApiChatRouteImport.update({
-  id: '/api/chat',
-  path: '/api/chat',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiCaptureAnalyzeRoute = ApiCaptureAnalyzeRouteImport.update({
-  id: '/api/capture-analyze',
-  path: '/api/capture-analyze',
-  getParentRoute: () => rootRouteImport,
+const AuthenticatedHistoryRoute = AuthenticatedHistoryRouteImport.update({
+  id: '/history',
+  path: '/history',
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedMarketplaceRoute =
   AuthenticatedMarketplaceRouteImport.update({
@@ -131,73 +96,61 @@ const AuthenticatedMarketplaceRoute =
     path: '/marketplace',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
-const AuthenticatedHistoryRoute = AuthenticatedHistoryRouteImport.update({
-  id: '/history',
-  path: '/history',
+const ApiCaptureAnalyzeRoute = ApiCaptureAnalyzeRouteImport.update({
+  id: '/api/capture-analyze',
+  path: '/api/capture-analyze',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiChatRoute = ApiChatRouteImport.update({
+  id: '/api/chat',
+  path: '/api/chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthBuyerLoginRoute = AuthBuyerLoginRouteImport.update({
+  id: '/auth/buyer-login',
+  path: '/auth/buyer-login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthBuyerRegisterRoute = AuthBuyerRegisterRouteImport.update({
+  id: '/auth/buyer-register',
+  path: '/auth/buyer-register',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthForgotPasswordRoute = AuthForgotPasswordRouteImport.update({
+  id: '/auth/forgot-password',
+  path: '/auth/forgot-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthResetPasswordRoute = AuthResetPasswordRouteImport.update({
+  id: '/auth/reset-password',
+  path: '/auth/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthSellerLoginRoute = AuthSellerLoginRouteImport.update({
+  id: '/auth/seller-login',
+  path: '/auth/seller-login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthSellerRegisterRoute = AuthSellerRegisterRouteImport.update({
+  id: '/auth/seller-register',
+  path: '/auth/seller-register',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedBuyerBrowseRoute =
+  AuthenticatedBuyerBrowseRouteImport.update({
+    id: '/buyer/browse',
+    path: '/buyer/browse',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedBuyerCartRoute = AuthenticatedBuyerCartRouteImport.update({
+  id: '/buyer/cart',
+  path: '/buyer/cart',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const AuthenticatedSellerSettingsRoute =
-  AuthenticatedSellerSettingsRouteImport.update({
-    id: '/seller/settings',
-    path: '/seller/settings',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedSellerProductsRoute =
-  AuthenticatedSellerProductsRouteImport.update({
-    id: '/seller/products',
-    path: '/seller/products',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedSellerOrdersRoute =
-  AuthenticatedSellerOrdersRouteImport.update({
-    id: '/seller/orders',
-    path: '/seller/orders',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedSellerInventoryRoute =
-  AuthenticatedSellerInventoryRouteImport.update({
-    id: '/seller/inventory',
-    path: '/seller/inventory',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedSellerDashboardRoute =
-  AuthenticatedSellerDashboardRouteImport.update({
-    id: '/seller/dashboard',
-    path: '/seller/dashboard',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedSellerAnalyticsRoute =
-  AuthenticatedSellerAnalyticsRouteImport.update({
-    id: '/seller/analytics',
-    path: '/seller/analytics',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedSellerAddProductRoute =
-  AuthenticatedSellerAddProductRouteImport.update({
-    id: '/seller/add-product',
-    path: '/seller/add-product',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedMarketSellRoute = AuthenticatedMarketSellRouteImport.update({
-  id: '/market/sell',
-  path: '/market/sell',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-const AuthenticatedMarketBuyRoute = AuthenticatedMarketBuyRouteImport.update({
-  id: '/market/buy',
-  path: '/market/buy',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-const AuthenticatedBuyerWishlistRoute =
-  AuthenticatedBuyerWishlistRouteImport.update({
-    id: '/buyer/wishlist',
-    path: '/buyer/wishlist',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedBuyerSettingsRoute =
-  AuthenticatedBuyerSettingsRouteImport.update({
-    id: '/buyer/settings',
-    path: '/buyer/settings',
+const AuthenticatedBuyerDashboardRoute =
+  AuthenticatedBuyerDashboardRouteImport.update({
+    id: '/buyer/dashboard',
+    path: '/buyer/dashboard',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const AuthenticatedBuyerOrdersRoute =
@@ -206,27 +159,74 @@ const AuthenticatedBuyerOrdersRoute =
     path: '/buyer/orders',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
-const AuthenticatedBuyerDashboardRoute =
-  AuthenticatedBuyerDashboardRouteImport.update({
-    id: '/buyer/dashboard',
-    path: '/buyer/dashboard',
+const AuthenticatedBuyerSettingsRoute =
+  AuthenticatedBuyerSettingsRouteImport.update({
+    id: '/buyer/settings',
+    path: '/buyer/settings',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
-const AuthenticatedBuyerCartRoute = AuthenticatedBuyerCartRouteImport.update({
-  id: '/buyer/cart',
-  path: '/buyer/cart',
+const AuthenticatedBuyerWishlistRoute =
+  AuthenticatedBuyerWishlistRouteImport.update({
+    id: '/buyer/wishlist',
+    path: '/buyer/wishlist',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedMarketBuyRoute = AuthenticatedMarketBuyRouteImport.update({
+  id: '/market/buy',
+  path: '/market/buy',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const AuthenticatedBuyerBrowseRoute =
-  AuthenticatedBuyerBrowseRouteImport.update({
-    id: '/buyer/browse',
-    path: '/buyer/browse',
+const AuthenticatedMarketSellRoute = AuthenticatedMarketSellRouteImport.update({
+  id: '/market/sell',
+  path: '/market/sell',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedSellerAddProductRoute =
+  AuthenticatedSellerAddProductRouteImport.update({
+    id: '/seller/add-product',
+    path: '/seller/add-product',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
-const AuthenticatedMarketOrderIdRoute =
-  AuthenticatedMarketOrderIdRouteImport.update({
-    id: '/market/order/$id',
-    path: '/market/order/$id',
+const AuthenticatedSellerAnalyticsRoute =
+  AuthenticatedSellerAnalyticsRouteImport.update({
+    id: '/seller/analytics',
+    path: '/seller/analytics',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedSellerDashboardRoute =
+  AuthenticatedSellerDashboardRouteImport.update({
+    id: '/seller/dashboard',
+    path: '/seller/dashboard',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedSellerInventoryRoute =
+  AuthenticatedSellerInventoryRouteImport.update({
+    id: '/seller/inventory',
+    path: '/seller/inventory',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedSellerOrdersRoute =
+  AuthenticatedSellerOrdersRouteImport.update({
+    id: '/seller/orders',
+    path: '/seller/orders',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedSellerProductsRoute =
+  AuthenticatedSellerProductsRouteImport.update({
+    id: '/seller/products',
+    path: '/seller/products',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedSellerSettingsRoute =
+  AuthenticatedSellerSettingsRouteImport.update({
+    id: '/seller/settings',
+    path: '/seller/settings',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedBuyerProductIdRoute =
+  AuthenticatedBuyerProductIdRouteImport.update({
+    id: '/buyer/product/$id',
+    path: '/buyer/product/$id',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const AuthenticatedMarketCheckoutIdRoute =
@@ -235,10 +235,10 @@ const AuthenticatedMarketCheckoutIdRoute =
     path: '/market/checkout/$id',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
-const AuthenticatedBuyerProductIdRoute =
-  AuthenticatedBuyerProductIdRouteImport.update({
-    id: '/buyer/product/$id',
-    path: '/buyer/product/$id',
+const AuthenticatedMarketOrderIdRoute =
+  AuthenticatedMarketOrderIdRouteImport.update({
+    id: '/market/order/$id',
+    path: '/market/order/$id',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 
@@ -491,46 +491,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/weather': {
-      id: '/weather'
-      path: '/weather'
-      fullPath: '/weather'
-      preLoaderRoute: typeof WeatherRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/predict': {
-      id: '/predict'
-      path: '/predict'
-      fullPath: '/predict'
-      preLoaderRoute: typeof PredictRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/features': {
-      id: '/features'
-      path: '/features'
-      fullPath: '/features'
-      preLoaderRoute: typeof FeaturesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/crops': {
-      id: '/crops'
-      path: '/crops'
-      fullPath: '/crops'
-      preLoaderRoute: typeof CropsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/contact': {
-      id: '/contact'
-      path: '/contact'
-      fullPath: '/contact'
-      preLoaderRoute: typeof ContactRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/assistant': {
-      id: '/assistant'
-      path: '/assistant'
-      fullPath: '/assistant'
-      preLoaderRoute: typeof AssistantRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated': {
@@ -540,53 +505,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/assistant': {
+      id: '/assistant'
+      path: '/assistant'
+      fullPath: '/assistant'
+      preLoaderRoute: typeof AssistantRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/auth/seller-register': {
-      id: '/auth/seller-register'
-      path: '/auth/seller-register'
-      fullPath: '/auth/seller-register'
-      preLoaderRoute: typeof AuthSellerRegisterRouteImport
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/auth/seller-login': {
-      id: '/auth/seller-login'
-      path: '/auth/seller-login'
-      fullPath: '/auth/seller-login'
-      preLoaderRoute: typeof AuthSellerLoginRouteImport
+    '/crops': {
+      id: '/crops'
+      path: '/crops'
+      fullPath: '/crops'
+      preLoaderRoute: typeof CropsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/auth/reset-password': {
-      id: '/auth/reset-password'
-      path: '/auth/reset-password'
-      fullPath: '/auth/reset-password'
-      preLoaderRoute: typeof AuthResetPasswordRouteImport
+    '/features': {
+      id: '/features'
+      path: '/features'
+      fullPath: '/features'
+      preLoaderRoute: typeof FeaturesRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/auth/forgot-password': {
-      id: '/auth/forgot-password'
-      path: '/auth/forgot-password'
-      fullPath: '/auth/forgot-password'
-      preLoaderRoute: typeof AuthForgotPasswordRouteImport
+    '/predict': {
+      id: '/predict'
+      path: '/predict'
+      fullPath: '/predict'
+      preLoaderRoute: typeof PredictRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/auth/buyer-register': {
-      id: '/auth/buyer-register'
-      path: '/auth/buyer-register'
-      fullPath: '/auth/buyer-register'
-      preLoaderRoute: typeof AuthBuyerRegisterRouteImport
+    '/weather': {
+      id: '/weather'
+      path: '/weather'
+      fullPath: '/weather'
+      preLoaderRoute: typeof WeatherRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/auth/buyer-login': {
-      id: '/auth/buyer-login'
-      path: '/auth/buyer-login'
-      fullPath: '/auth/buyer-login'
-      preLoaderRoute: typeof AuthBuyerLoginRouteImport
+    '/_authenticated/history': {
+      id: '/_authenticated/history'
+      path: '/history'
+      fullPath: '/history'
+      preLoaderRoute: typeof AuthenticatedHistoryRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/marketplace': {
+      id: '/_authenticated/marketplace'
+      path: '/marketplace'
+      fullPath: '/marketplace'
+      preLoaderRoute: typeof AuthenticatedMarketplaceRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/api/capture-analyze': {
+      id: '/api/capture-analyze'
+      path: '/api/capture-analyze'
+      fullPath: '/api/capture-analyze'
+      preLoaderRoute: typeof ApiCaptureAnalyzeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/chat': {
@@ -596,116 +575,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiChatRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/capture-analyze': {
-      id: '/api/capture-analyze'
-      path: '/api/capture-analyze'
-      fullPath: '/api/capture-analyze'
-      preLoaderRoute: typeof ApiCaptureAnalyzeRouteImport
+    '/auth/buyer-login': {
+      id: '/auth/buyer-login'
+      path: '/auth/buyer-login'
+      fullPath: '/auth/buyer-login'
+      preLoaderRoute: typeof AuthBuyerLoginRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/marketplace': {
-      id: '/_authenticated/marketplace'
-      path: '/marketplace'
-      fullPath: '/marketplace'
-      preLoaderRoute: typeof AuthenticatedMarketplaceRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
+    '/auth/buyer-register': {
+      id: '/auth/buyer-register'
+      path: '/auth/buyer-register'
+      fullPath: '/auth/buyer-register'
+      preLoaderRoute: typeof AuthBuyerRegisterRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/history': {
-      id: '/_authenticated/history'
-      path: '/history'
-      fullPath: '/history'
-      preLoaderRoute: typeof AuthenticatedHistoryRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
+    '/auth/forgot-password': {
+      id: '/auth/forgot-password'
+      path: '/auth/forgot-password'
+      fullPath: '/auth/forgot-password'
+      preLoaderRoute: typeof AuthForgotPasswordRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/seller/settings': {
-      id: '/_authenticated/seller/settings'
-      path: '/seller/settings'
-      fullPath: '/seller/settings'
-      preLoaderRoute: typeof AuthenticatedSellerSettingsRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
+    '/auth/reset-password': {
+      id: '/auth/reset-password'
+      path: '/auth/reset-password'
+      fullPath: '/auth/reset-password'
+      preLoaderRoute: typeof AuthResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/seller/products': {
-      id: '/_authenticated/seller/products'
-      path: '/seller/products'
-      fullPath: '/seller/products'
-      preLoaderRoute: typeof AuthenticatedSellerProductsRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
+    '/auth/seller-login': {
+      id: '/auth/seller-login'
+      path: '/auth/seller-login'
+      fullPath: '/auth/seller-login'
+      preLoaderRoute: typeof AuthSellerLoginRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/seller/orders': {
-      id: '/_authenticated/seller/orders'
-      path: '/seller/orders'
-      fullPath: '/seller/orders'
-      preLoaderRoute: typeof AuthenticatedSellerOrdersRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
+    '/auth/seller-register': {
+      id: '/auth/seller-register'
+      path: '/auth/seller-register'
+      fullPath: '/auth/seller-register'
+      preLoaderRoute: typeof AuthSellerRegisterRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/seller/inventory': {
-      id: '/_authenticated/seller/inventory'
-      path: '/seller/inventory'
-      fullPath: '/seller/inventory'
-      preLoaderRoute: typeof AuthenticatedSellerInventoryRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/seller/dashboard': {
-      id: '/_authenticated/seller/dashboard'
-      path: '/seller/dashboard'
-      fullPath: '/seller/dashboard'
-      preLoaderRoute: typeof AuthenticatedSellerDashboardRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/seller/analytics': {
-      id: '/_authenticated/seller/analytics'
-      path: '/seller/analytics'
-      fullPath: '/seller/analytics'
-      preLoaderRoute: typeof AuthenticatedSellerAnalyticsRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/seller/add-product': {
-      id: '/_authenticated/seller/add-product'
-      path: '/seller/add-product'
-      fullPath: '/seller/add-product'
-      preLoaderRoute: typeof AuthenticatedSellerAddProductRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/market/sell': {
-      id: '/_authenticated/market/sell'
-      path: '/market/sell'
-      fullPath: '/market/sell'
-      preLoaderRoute: typeof AuthenticatedMarketSellRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/market/buy': {
-      id: '/_authenticated/market/buy'
-      path: '/market/buy'
-      fullPath: '/market/buy'
-      preLoaderRoute: typeof AuthenticatedMarketBuyRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/buyer/wishlist': {
-      id: '/_authenticated/buyer/wishlist'
-      path: '/buyer/wishlist'
-      fullPath: '/buyer/wishlist'
-      preLoaderRoute: typeof AuthenticatedBuyerWishlistRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/buyer/settings': {
-      id: '/_authenticated/buyer/settings'
-      path: '/buyer/settings'
-      fullPath: '/buyer/settings'
-      preLoaderRoute: typeof AuthenticatedBuyerSettingsRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/buyer/orders': {
-      id: '/_authenticated/buyer/orders'
-      path: '/buyer/orders'
-      fullPath: '/buyer/orders'
-      preLoaderRoute: typeof AuthenticatedBuyerOrdersRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/buyer/dashboard': {
-      id: '/_authenticated/buyer/dashboard'
-      path: '/buyer/dashboard'
-      fullPath: '/buyer/dashboard'
-      preLoaderRoute: typeof AuthenticatedBuyerDashboardRouteImport
+    '/_authenticated/buyer/browse': {
+      id: '/_authenticated/buyer/browse'
+      path: '/buyer/browse'
+      fullPath: '/buyer/browse'
+      preLoaderRoute: typeof AuthenticatedBuyerBrowseRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/buyer/cart': {
@@ -715,18 +631,102 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedBuyerCartRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/_authenticated/buyer/browse': {
-      id: '/_authenticated/buyer/browse'
-      path: '/buyer/browse'
-      fullPath: '/buyer/browse'
-      preLoaderRoute: typeof AuthenticatedBuyerBrowseRouteImport
+    '/_authenticated/buyer/dashboard': {
+      id: '/_authenticated/buyer/dashboard'
+      path: '/buyer/dashboard'
+      fullPath: '/buyer/dashboard'
+      preLoaderRoute: typeof AuthenticatedBuyerDashboardRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/_authenticated/market/order/$id': {
-      id: '/_authenticated/market/order/$id'
-      path: '/market/order/$id'
-      fullPath: '/market/order/$id'
-      preLoaderRoute: typeof AuthenticatedMarketOrderIdRouteImport
+    '/_authenticated/buyer/orders': {
+      id: '/_authenticated/buyer/orders'
+      path: '/buyer/orders'
+      fullPath: '/buyer/orders'
+      preLoaderRoute: typeof AuthenticatedBuyerOrdersRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/buyer/settings': {
+      id: '/_authenticated/buyer/settings'
+      path: '/buyer/settings'
+      fullPath: '/buyer/settings'
+      preLoaderRoute: typeof AuthenticatedBuyerSettingsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/buyer/wishlist': {
+      id: '/_authenticated/buyer/wishlist'
+      path: '/buyer/wishlist'
+      fullPath: '/buyer/wishlist'
+      preLoaderRoute: typeof AuthenticatedBuyerWishlistRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/market/buy': {
+      id: '/_authenticated/market/buy'
+      path: '/market/buy'
+      fullPath: '/market/buy'
+      preLoaderRoute: typeof AuthenticatedMarketBuyRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/market/sell': {
+      id: '/_authenticated/market/sell'
+      path: '/market/sell'
+      fullPath: '/market/sell'
+      preLoaderRoute: typeof AuthenticatedMarketSellRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/seller/add-product': {
+      id: '/_authenticated/seller/add-product'
+      path: '/seller/add-product'
+      fullPath: '/seller/add-product'
+      preLoaderRoute: typeof AuthenticatedSellerAddProductRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/seller/analytics': {
+      id: '/_authenticated/seller/analytics'
+      path: '/seller/analytics'
+      fullPath: '/seller/analytics'
+      preLoaderRoute: typeof AuthenticatedSellerAnalyticsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/seller/dashboard': {
+      id: '/_authenticated/seller/dashboard'
+      path: '/seller/dashboard'
+      fullPath: '/seller/dashboard'
+      preLoaderRoute: typeof AuthenticatedSellerDashboardRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/seller/inventory': {
+      id: '/_authenticated/seller/inventory'
+      path: '/seller/inventory'
+      fullPath: '/seller/inventory'
+      preLoaderRoute: typeof AuthenticatedSellerInventoryRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/seller/orders': {
+      id: '/_authenticated/seller/orders'
+      path: '/seller/orders'
+      fullPath: '/seller/orders'
+      preLoaderRoute: typeof AuthenticatedSellerOrdersRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/seller/products': {
+      id: '/_authenticated/seller/products'
+      path: '/seller/products'
+      fullPath: '/seller/products'
+      preLoaderRoute: typeof AuthenticatedSellerProductsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/seller/settings': {
+      id: '/_authenticated/seller/settings'
+      path: '/seller/settings'
+      fullPath: '/seller/settings'
+      preLoaderRoute: typeof AuthenticatedSellerSettingsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/buyer/product/$id': {
+      id: '/_authenticated/buyer/product/$id'
+      path: '/buyer/product/$id'
+      fullPath: '/buyer/product/$id'
+      preLoaderRoute: typeof AuthenticatedBuyerProductIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/market/checkout/$id': {
@@ -736,11 +736,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedMarketCheckoutIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/_authenticated/buyer/product/$id': {
-      id: '/_authenticated/buyer/product/$id'
-      path: '/buyer/product/$id'
-      fullPath: '/buyer/product/$id'
-      preLoaderRoute: typeof AuthenticatedBuyerProductIdRouteImport
+    '/_authenticated/market/order/$id': {
+      id: '/_authenticated/market/order/$id'
+      path: '/market/order/$id'
+      fullPath: '/market/order/$id'
+      preLoaderRoute: typeof AuthenticatedMarketOrderIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
   }
