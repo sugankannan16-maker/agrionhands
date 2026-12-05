@@ -5,15 +5,20 @@ import { useSite } from "@/site/SiteProvider";
 import { PageHeader, LangToggle } from "@/components/site/Chrome";
 import { cropData, cropBaselines } from "@/data/crops";
 import { logActivity } from "@/lib/activity";
+import { requireCurrentAccessForBrowserRoute } from "@/lib/access-client";
 
 
 export const Route = createFileRoute("/predict")({
+  ssr: false,
+  beforeLoad: requireCurrentAccessForBrowserRoute,
   head: () => ({
     meta: [
       { title: "AI Crop Yield Prediction — Agri on Hands" },
       { name: "description", content: "Enter crop, location, soil nutrients and forecast dates to get an instant AI yield estimate, confidence score and advisory." },
       { property: "og:title", content: "AI Crop Yield Prediction — Agri on Hands" },
       { property: "og:description", content: "Forecast your harvest in seconds with soil, rainfall and crop-specific AI modelling." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: PredictPage,

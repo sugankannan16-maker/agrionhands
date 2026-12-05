@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useNavigate } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import { logActivity } from "@/lib/activity";
 import { useAuthUser } from "@/lib/auth";
@@ -33,6 +34,7 @@ export function CameraIcon({ className = "size-5" }: { className?: string }) {
 
 /** Floating camera button + capture sheet: shoots, geotags and auto-uploads. */
 export default function CameraCapture() {
+  const navigate = useNavigate();
   const { user } = useAuthUser();
   const [open, setOpen] = useState(false);
   const [phase, setPhase] = useState<Phase>("idle");
@@ -125,6 +127,18 @@ export default function CameraCapture() {
           headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
           body: JSON.stringify({ imageDataUrl }),
         });
+        if (analysisResponse.status === 402) {
+          setPhase("error");
+          setMessage("Your access pass has expired. Renew access before saving a new field photo.");
+          navigate({ to: "/access" });
+          return;
+        }
+        if (analysisResponse.status === 401) {
+          setPhase("error");
+          setMessage("Please sign in again to analyze this photo.");
+          navigate({ to: "/auth/buyer-login" });
+          return;
+        }
         if (analysisResponse.ok) {
           const result = (await analysisResponse.json()) as { analysis?: CaptureAnalysis };
           if (result.analysis?.soilType && result.analysis.moistureContent && result.analysis.features?.length) {
@@ -175,7 +189,7 @@ export default function CameraCapture() {
     });
     setPhase("done");
     setMessage(captureAnalysisError ? `Photo saved. Analysis unavailable: ${captureAnalysisError}` : "Photo uploaded and saved to your history.");
-  }, [user, coords, stopStream]);
+  }, [user, coords, stopStream, navigate]);
 
   const close = () => {
     stopStream();

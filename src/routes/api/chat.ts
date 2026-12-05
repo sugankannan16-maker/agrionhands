@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { requireCurrentAccess } from "@/lib/server/requireCurrentAccess";
 
 type Msg = { role: "user" | "assistant"; content: string };
 type Body = { messages?: Msg[]; lang?: "en" | "ta" | "hi" };
@@ -9,12 +10,15 @@ export const Route = createFileRoute("/api/chat")({
   server: {
     handlers: {
       POST: async ({ request }) => {
+        const access = await requireCurrentAccess(request);
+        if (!access.ok) return access.response;
+
         const body = (await request.json()) as Body;
         const messages = Array.isArray(body.messages) ? body.messages.slice(-20) : [];
         const lang = body.lang && body.lang in languageName ? body.lang : "en";
         if (messages.length === 0) return new Response("Messages are required", { status: 400 });
 
-        const apiKey = process.env.LOVABLE_API_KEY;
+        const apiKey = process.env["LOVABLE_API_KEY"];
         if (!apiKey) return new Response("AI is not configured", { status: 500 });
 
         const system = [
@@ -68,7 +72,7 @@ export const Route = createFileRoute("/api/chat")({
         return new Response(upstream.body.pipeThrough(stream), {
           headers: {
             "Content-Type": "text/plain; charset=utf-8",
-            "Cache-Control": "no-cache",
+            "Cache-Control": "private, no-store",
           },
         });
       },

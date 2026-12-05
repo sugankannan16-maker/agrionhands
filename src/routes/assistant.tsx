@@ -1,5 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
+import { requireCurrentAccessForBrowserRoute } from "@/lib/access-client";
 import { useSite, type ChatMessage } from "@/site/SiteProvider";
 import { langMeta } from "@/site/content";
 import { PageHeader } from "@/components/site/Chrome";
@@ -7,12 +9,16 @@ import { MicIcon, StopIcon, SendIcon, SpeakerIcon, LeafIcon } from "@/components
 import { useSpeechRecognition, useSpeechSynthesis } from "@/hooks/useSpeech";
 
 export const Route = createFileRoute("/assistant")({
+  ssr: false,
+  beforeLoad: requireCurrentAccessForBrowserRoute,
   head: () => ({
     meta: [
       { title: "Voice AI Assistant — Tamil, English & Hindi | Agri on Hands" },
       { name: "description", content: "Speak naturally in Tamil, English or Hindi and get instant AI farming answers with speech recognition and read-aloud responses." },
       { property: "og:title", content: "Voice AI Assistant — Tamil, English & Hindi | Agri on Hands" },
       { property: "og:description", content: "A multilingual voice chatbot for crops, soil, pests, irrigation and market timing." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: AssistantPage,
@@ -21,6 +27,7 @@ export const Route = createFileRoute("/assistant")({
 const uid = () => Math.random().toString(36).slice(2, 10);
 
 function AssistantPage() {
+  const navigate = useNavigate();
   const { c, lang, isLatin, messages, setMessages, clearMessages } = useSite();
   const locale = langMeta[lang].speech;
   const [input, setInput] = useState("");
@@ -45,14 +52,28 @@ function AssistantPage() {
       setStatus("processing");
 
       try {
+        const { data: sessionData } = await supabase.auth.getSession();
+        const token = sessionData.session?.access_token;
+        if (!token) {
+          navigate({ to: "/auth/buyer-login" });
+          return;
+        }
         const res = await fetch("/api/chat", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
           body: JSON.stringify({
             lang,
             messages: history.map((m) => ({ role: m.role, content: m.content })),
           }),
         });
+        if (res.status === 402) {
+          navigate({ to: "/access" });
+          return;
+        }
+        if (res.status === 401) {
+          navigate({ to: "/auth/buyer-login" });
+          return;
+        }
         if (!res.ok || !res.body) throw new Error(res.status === 429 ? "rate" : res.status === 402 ? "credits" : "fail");
 
         const reader = res.body.getReader();
@@ -73,7 +94,7 @@ function AssistantPage() {
         inputRef.current?.focus();
       }
     },
-    [messages, setMessages, lang, speakAloud, speak, cancel, status, c.assistant.error],
+    [messages, setMessages, lang, speakAloud, speak, cancel, status, c.assistant.error, navigate],
   );
 
   const { supported, listening, interim, start, stop } = useSpeechRecognition(locale, (text) => void send(text));

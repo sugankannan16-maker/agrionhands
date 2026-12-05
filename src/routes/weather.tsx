@@ -3,9 +3,12 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageHeader } from "@/components/site/Chrome";
 import { Panel } from "@/components/shop/shop";
 import { logActivity } from "@/lib/activity";
+import { requireCurrentAccessForBrowserRoute } from "@/lib/access-client";
 
 
 export const Route = createFileRoute("/weather")({
+  ssr: false,
+  beforeLoad: requireCurrentAccessForBrowserRoute,
   head: () => ({
     meta: [
       { title: "Weather Prediction & Farm Advisory — Agri on Hands" },

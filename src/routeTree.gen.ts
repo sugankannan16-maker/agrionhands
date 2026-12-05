@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AccessRouteImport } from './routes/access'
 import { Route as AssistantRouteImport } from './routes/assistant'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CropsRouteImport } from './routes/crops'
@@ -19,6 +20,7 @@ import { Route as PredictRouteImport } from './routes/predict'
 import { Route as WeatherRouteImport } from './routes/weather'
 import { Route as AuthenticatedHistoryRouteImport } from './routes/_authenticated/history'
 import { Route as AuthenticatedMarketplaceRouteImport } from './routes/_authenticated/marketplace'
+import { Route as AuthenticatedPaymentReviewRouteImport } from './routes/_authenticated/payment-review'
 import { Route as ApiCaptureAnalyzeRouteImport } from './routes/api/capture-analyze'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as AuthBuyerLoginRouteImport } from './routes/auth.buyer-login'
@@ -53,6 +55,11 @@ const IndexRoute = IndexRouteImport.update({
 } as any)
 const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
   id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AccessRoute = AccessRouteImport.update({
+  id: '/access',
+  path: '/access',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AssistantRoute = AssistantRouteImport.update({
@@ -94,6 +101,12 @@ const AuthenticatedMarketplaceRoute =
   AuthenticatedMarketplaceRouteImport.update({
     id: '/marketplace',
     path: '/marketplace',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedPaymentReviewRoute =
+  AuthenticatedPaymentReviewRouteImport.update({
+    id: '/payment-review',
+    path: '/payment-review',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const ApiCaptureAnalyzeRoute = ApiCaptureAnalyzeRouteImport.update({
@@ -244,6 +257,7 @@ const AuthenticatedMarketOrderIdRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/access': typeof AccessRoute
   '/assistant': typeof AssistantRoute
   '/contact': typeof ContactRoute
   '/crops': typeof CropsRoute
@@ -252,6 +266,7 @@ export interface FileRoutesByFullPath {
   '/weather': typeof WeatherRoute
   '/history': typeof AuthenticatedHistoryRoute
   '/marketplace': typeof AuthenticatedMarketplaceRoute
+  '/payment-review': typeof AuthenticatedPaymentReviewRoute
   '/api/capture-analyze': typeof ApiCaptureAnalyzeRoute
   '/api/chat': typeof ApiChatRoute
   '/auth/buyer-login': typeof AuthBuyerLoginRoute
@@ -281,6 +296,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/access': typeof AccessRoute
   '/assistant': typeof AssistantRoute
   '/contact': typeof ContactRoute
   '/crops': typeof CropsRoute
@@ -289,6 +305,7 @@ export interface FileRoutesByTo {
   '/weather': typeof WeatherRoute
   '/history': typeof AuthenticatedHistoryRoute
   '/marketplace': typeof AuthenticatedMarketplaceRoute
+  '/payment-review': typeof AuthenticatedPaymentReviewRoute
   '/api/capture-analyze': typeof ApiCaptureAnalyzeRoute
   '/api/chat': typeof ApiChatRoute
   '/auth/buyer-login': typeof AuthBuyerLoginRoute
@@ -320,6 +337,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/access': typeof AccessRoute
   '/assistant': typeof AssistantRoute
   '/contact': typeof ContactRoute
   '/crops': typeof CropsRoute
@@ -328,6 +346,7 @@ export interface FileRoutesById {
   '/weather': typeof WeatherRoute
   '/_authenticated/history': typeof AuthenticatedHistoryRoute
   '/_authenticated/marketplace': typeof AuthenticatedMarketplaceRoute
+  '/_authenticated/payment-review': typeof AuthenticatedPaymentReviewRoute
   '/api/capture-analyze': typeof ApiCaptureAnalyzeRoute
   '/api/chat': typeof ApiChatRoute
   '/auth/buyer-login': typeof AuthBuyerLoginRoute
@@ -359,6 +378,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/access'
     | '/assistant'
     | '/contact'
     | '/crops'
@@ -367,6 +387,7 @@ export interface FileRouteTypes {
     | '/weather'
     | '/history'
     | '/marketplace'
+    | '/payment-review'
     | '/api/capture-analyze'
     | '/api/chat'
     | '/auth/buyer-login'
@@ -396,6 +417,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/access'
     | '/assistant'
     | '/contact'
     | '/crops'
@@ -404,6 +426,7 @@ export interface FileRouteTypes {
     | '/weather'
     | '/history'
     | '/marketplace'
+    | '/payment-review'
     | '/api/capture-analyze'
     | '/api/chat'
     | '/auth/buyer-login'
@@ -434,6 +457,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/_authenticated'
+    | '/access'
     | '/assistant'
     | '/contact'
     | '/crops'
@@ -442,6 +466,7 @@ export interface FileRouteTypes {
     | '/weather'
     | '/_authenticated/history'
     | '/_authenticated/marketplace'
+    | '/_authenticated/payment-review'
     | '/api/capture-analyze'
     | '/api/chat'
     | '/auth/buyer-login'
@@ -473,6 +498,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AccessRoute: typeof AccessRoute
   AssistantRoute: typeof AssistantRoute
   ContactRoute: typeof ContactRoute
   CropsRoute: typeof CropsRoute
@@ -503,6 +529,13 @@ declare module '@tanstack/react-router' {
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/access': {
+      id: '/access'
+      path: '/access'
+      fullPath: '/access'
+      preLoaderRoute: typeof AccessRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/assistant': {
@@ -559,6 +592,13 @@ declare module '@tanstack/react-router' {
       path: '/marketplace'
       fullPath: '/marketplace'
       preLoaderRoute: typeof AuthenticatedMarketplaceRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/payment-review': {
+      id: '/_authenticated/payment-review'
+      path: '/payment-review'
+      fullPath: '/payment-review'
+      preLoaderRoute: typeof AuthenticatedPaymentReviewRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/api/capture-analyze': {
@@ -749,6 +789,7 @@ declare module '@tanstack/react-router' {
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedHistoryRoute: typeof AuthenticatedHistoryRoute
   AuthenticatedMarketplaceRoute: typeof AuthenticatedMarketplaceRoute
+  AuthenticatedPaymentReviewRoute: typeof AuthenticatedPaymentReviewRoute
   AuthenticatedBuyerBrowseRoute: typeof AuthenticatedBuyerBrowseRoute
   AuthenticatedBuyerCartRoute: typeof AuthenticatedBuyerCartRoute
   AuthenticatedBuyerDashboardRoute: typeof AuthenticatedBuyerDashboardRoute
@@ -772,6 +813,7 @@ interface AuthenticatedRouteRouteChildren {
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedHistoryRoute: AuthenticatedHistoryRoute,
   AuthenticatedMarketplaceRoute: AuthenticatedMarketplaceRoute,
+  AuthenticatedPaymentReviewRoute: AuthenticatedPaymentReviewRoute,
   AuthenticatedBuyerBrowseRoute: AuthenticatedBuyerBrowseRoute,
   AuthenticatedBuyerCartRoute: AuthenticatedBuyerCartRoute,
   AuthenticatedBuyerDashboardRoute: AuthenticatedBuyerDashboardRoute,
@@ -798,6 +840,7 @@ const AuthenticatedRouteRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AccessRoute: AccessRoute,
   AssistantRoute: AssistantRoute,
   ContactRoute: ContactRoute,
   CropsRoute: CropsRoute,

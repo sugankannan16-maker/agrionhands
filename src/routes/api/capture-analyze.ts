@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
+import { requireCurrentAccess } from "@/lib/server/requireCurrentAccess";
 
 const requestSchema = z.object({
   imageDataUrl: z.string().regex(/^data:image\/(jpeg|jpg|png|webp);base64,/, "A valid image is required").max(4_500_000),
@@ -25,23 +25,11 @@ export const Route = createFileRoute("/api/capture-analyze")({
   server: {
     handlers: {
       POST: async ({ request }) => {
-        const authorization = request.headers.get("authorization");
-        const token = authorization?.startsWith("Bearer ") ? authorization.slice(7) : "";
-        const supabaseUrl = process.env.SUPABASE_URL;
-        const publishableKey = process.env.SUPABASE_PUBLISHABLE_KEY;
-        const apiKey = process.env.LOVABLE_API_KEY;
+        const access = await requireCurrentAccess(request);
+        if (!access.ok) return access.response;
 
-        if (!token || !supabaseUrl || !publishableKey) {
-          return new Response("Sign in is required to analyze a capture", { status: 401 });
-        }
+        const apiKey = process.env["LOVABLE_API_KEY"];
         if (!apiKey) return new Response("AI is not configured", { status: 500 });
-
-        const authClient = createClient(supabaseUrl, publishableKey, {
-          global: { headers: { Authorization: `Bearer ${token}` } },
-          auth: { persistSession: false, autoRefreshToken: false },
-        });
-        const { data: userData, error: userError } = await authClient.auth.getUser(token);
-        if (userError || !userData.user) return new Response("Invalid session", { status: 401 });
 
         const parsed = requestSchema.safeParse(await request.json().catch(() => null));
         if (!parsed.success) return new Response("A valid captured image is required", { status: 400 });
@@ -87,7 +75,7 @@ export const Route = createFileRoute("/api/capture-analyze")({
           return new Response("The image analysis returned an unreadable result", { status: 502 });
         }
 
-        return Response.json({ analysis });
+        return Response.json({ analysis }, { headers: { "Cache-Control": "private, no-store" } });
       },
     },
   },

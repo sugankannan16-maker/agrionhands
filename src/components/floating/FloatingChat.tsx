@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useNavigate } from "@tanstack/react-router";
+import { supabase } from "@/integrations/supabase/client";
 import { useSite, type ChatMessage } from "@/site/SiteProvider";
 import { langMeta } from "@/site/content";
 import { MicIcon, StopIcon, SendIcon, LeafIcon } from "@/components/site/Icons";
@@ -9,6 +11,7 @@ const uid = () => Math.random().toString(36).slice(2, 10);
 
 /** Persistent bottom-right AI chat widget, shared history with /assistant. */
 export default function FloatingChat() {
+  const navigate = useNavigate();
   const { c, lang, messages, setMessages, clearMessages } = useSite();
   const locale = langMeta[lang].speech;
   const [open, setOpen] = useState(false);
@@ -30,11 +33,25 @@ export default function FloatingChat() {
       setMessages([...history, { id: assistantId, role: "assistant", content: "", at: Date.now() }]);
       setBusy(true);
       try {
+        const { data: sessionData } = await supabase.auth.getSession();
+        const token = sessionData.session?.access_token;
+        if (!token) {
+          navigate({ to: "/auth/buyer-login" });
+          return;
+        }
         const res = await fetch("/api/chat", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
           body: JSON.stringify({ lang, messages: history.map((m) => ({ role: m.role, content: m.content })) }),
         });
+        if (res.status === 402) {
+          navigate({ to: "/access" });
+          return;
+        }
+        if (res.status === 401) {
+          navigate({ to: "/auth/buyer-login" });
+          return;
+        }
         if (!res.ok || !res.body) throw new Error("fail");
         const reader = res.body.getReader();
         const decoder = new TextDecoder();
@@ -54,7 +71,7 @@ export default function FloatingChat() {
         inputRef.current?.focus();
       }
     },
-    [messages, setMessages, lang, busy, c.assistant.error],
+    [messages, setMessages, lang, busy, c.assistant.error, navigate],
   );
 
   const { supported, listening, interim, start, stop } = useSpeechRecognition(locale, (t) => void send(t));
