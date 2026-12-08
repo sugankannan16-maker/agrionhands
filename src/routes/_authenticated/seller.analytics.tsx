@@ -5,6 +5,16 @@ import { Panel, StatCard, inr } from "@/components/shop/shop";
 import { useSellerData } from "./seller.dashboard";
 
 export const Route = createFileRoute("/_authenticated/seller/analytics")({
+  head: () => ({
+    meta: [
+      { title: "Seller Sales Analytics — Agri on Hands" },
+      { name: "description", content: "Review crop sales, sold quantities, active listings and revenue trends for your farm shop." },
+      { property: "og:title", content: "Seller Sales Analytics — Agri on Hands" },
+      { property: "og:description", content: "A clear summary of your farm-shop sales and listings." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: () => (
     <RoleGate role="seller">
       <Page />

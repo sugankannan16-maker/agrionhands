@@ -7,6 +7,16 @@ import { ModuleLayout } from "@/components/shop/ModuleLayout";
 import { CATEGORIES, EmptyState, Panel, ProductCard, useWishlist, type Product } from "@/components/shop/shop";
 
 export const Route = createFileRoute("/_authenticated/buyer/browse")({
+  head: () => ({
+    meta: [
+      { title: "Browse Farm Crops — Agri on Hands" },
+      { name: "description", content: "Search and compare fresh crop listings from farmers by category, price, organic status and stock." },
+      { property: "og:title", content: "Browse Farm Crops — Agri on Hands" },
+      { property: "og:description", content: "Find fresh local crops by price, category and availability." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: () => (
     <RoleGate role="buyer">
       <Page />

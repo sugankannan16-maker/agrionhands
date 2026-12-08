@@ -1,1 +1,1 @@
-export const ACCESS_PAYMENT_UPI_ID: string | null = null;
+export const ACCESS_PAYMENT_UPI_ID = "sugankannan16@okaxis";

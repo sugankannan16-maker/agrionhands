@@ -8,6 +8,16 @@ import { EmptyState, Panel, inr } from "@/components/shop/shop";
 import { useSellerData } from "./seller.dashboard";
 
 export const Route = createFileRoute("/_authenticated/seller/orders")({
+  head: () => ({
+    meta: [
+      { title: "Seller Orders — Agri on Hands" },
+      { name: "description", content: "Review orders for your farm listings and update each item as it is confirmed, shipped or delivered." },
+      { property: "og:title", content: "Seller Orders — Agri on Hands" },
+      { property: "og:description", content: "Manage buyer orders for your listed crops." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: () => (
     <RoleGate role="seller">
       <Page />

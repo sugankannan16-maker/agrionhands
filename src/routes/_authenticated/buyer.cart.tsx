@@ -10,6 +10,16 @@ import { logActivity } from "@/lib/activity";
 
 
 export const Route = createFileRoute("/_authenticated/buyer/cart")({
+  head: () => ({
+    meta: [
+      { title: "Shopping Cart — Agri on Hands" },
+      { name: "description", content: "Review your selected farm crops, delivery address and total before placing an order." },
+      { property: "og:title", content: "Shopping Cart — Agri on Hands" },
+      { property: "og:description", content: "Check your crop basket and delivery details." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: () => (
     <RoleGate role="buyer">
       <Page />

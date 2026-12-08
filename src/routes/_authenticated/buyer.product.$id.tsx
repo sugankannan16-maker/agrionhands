@@ -15,6 +15,16 @@ import {
 } from "@/components/shop/shop";
 
 export const Route = createFileRoute("/_authenticated/buyer/product/$id")({
+  head: () => ({
+    meta: [
+      { title: "Fresh Crop Details — Agri on Hands" },
+      { name: "description", content: "View a farmer’s crop listing, harvest details, available quantity and price before adding it to your basket." },
+      { property: "og:title", content: "Fresh Crop Details — Agri on Hands" },
+      { property: "og:description", content: "Crop details, price and availability from a local farmer." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: () => (
     <RoleGate role="buyer">
       <Page />

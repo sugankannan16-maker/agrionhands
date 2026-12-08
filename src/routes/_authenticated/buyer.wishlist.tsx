@@ -4,6 +4,16 @@ import { ModuleLayout } from "@/components/shop/ModuleLayout";
 import { EmptyState, ProductCard, useWishlist } from "@/components/shop/shop";
 
 export const Route = createFileRoute("/_authenticated/buyer/wishlist")({
+  head: () => ({
+    meta: [
+      { title: "Saved Crops — Agri on Hands" },
+      { name: "description", content: "Keep crop listings you like in one place and return to them when you are ready to shop." },
+      { property: "og:title", content: "Saved Crops — Agri on Hands" },
+      { property: "og:description", content: "Your saved farm-crop listings." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: () => (
     <RoleGate role="buyer">
       <Page />

@@ -7,6 +7,16 @@ import { ModuleLayout } from "@/components/shop/ModuleLayout";
 import { EmptyState, Panel, inr } from "@/components/shop/shop";
 
 export const Route = createFileRoute("/_authenticated/buyer/orders")({
+  head: () => ({
+    meta: [
+      { title: "Buyer Order History — Agri on Hands" },
+      { name: "description", content: "Track your farm-crop orders, quantities, delivery details and current status." },
+      { property: "og:title", content: "Buyer Order History — Agri on Hands" },
+      { property: "og:description", content: "Review the crops you ordered and follow delivery progress." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: () => (
     <RoleGate role="buyer">
       <Page />

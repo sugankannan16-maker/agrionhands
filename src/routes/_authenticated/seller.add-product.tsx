@@ -10,6 +10,16 @@ import { logActivity } from "@/lib/activity";
 
 
 export const Route = createFileRoute("/_authenticated/seller/add-product")({
+  head: () => ({
+    meta: [
+      { title: "List a Farm Product — Agri on Hands" },
+      { name: "description", content: "Create a crop listing with its price, stock, harvest date, growing details and farm location." },
+      { property: "og:title", content: "List a Farm Product — Agri on Hands" },
+      { property: "og:description", content: "Add the details buyers need to find your harvest." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: () => (
     <RoleGate role="seller">
       <Page />

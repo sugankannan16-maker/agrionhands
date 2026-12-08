@@ -6,6 +6,16 @@ import { ModuleLayout } from "@/components/shop/ModuleLayout";
 import { Panel, StatCard, inr, type Product } from "@/components/shop/shop";
 
 export const Route = createFileRoute("/_authenticated/seller/dashboard")({
+  head: () => ({
+    meta: [
+      { title: "Seller Dashboard — Agri on Hands" },
+      { name: "description", content: "See your farm-shop revenue, live crop listings, pending orders and stock at a glance." },
+      { property: "og:title", content: "Seller Dashboard — Agri on Hands" },
+      { property: "og:description", content: "Your crop shop performance and latest order activity." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: () => (
     <RoleGate role="seller">
       <Page />

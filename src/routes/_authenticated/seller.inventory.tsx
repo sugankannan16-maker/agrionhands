@@ -9,6 +9,16 @@ import { EmptyState, Panel, StatCard } from "@/components/shop/shop";
 import { useSellerData } from "./seller.dashboard";
 
 export const Route = createFileRoute("/_authenticated/seller/inventory")({
+  head: () => ({
+    meta: [
+      { title: "Farm Inventory — Agri on Hands" },
+      { name: "description", content: "Check crop stock levels, spot low inventory and update quantities for your active listings." },
+      { property: "og:title", content: "Farm Inventory — Agri on Hands" },
+      { property: "og:description", content: "Keep listed crop quantities accurate for buyers." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: () => (
     <RoleGate role="seller">
       <Page />

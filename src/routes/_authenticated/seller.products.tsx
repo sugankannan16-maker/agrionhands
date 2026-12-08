@@ -8,6 +8,16 @@ import { EmptyState, Panel, ProductImage, inr } from "@/components/shop/shop";
 import { useSellerData } from "./seller.dashboard";
 
 export const Route = createFileRoute("/_authenticated/seller/products")({
+  head: () => ({
+    meta: [
+      { title: "Manage Farm Listings — Agri on Hands" },
+      { name: "description", content: "Update, hide or remove crop listings and control what buyers can see in the marketplace." },
+      { property: "og:title", content: "Manage Farm Listings — Agri on Hands" },
+      { property: "og:description", content: "Manage crop visibility, pricing and availability." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: () => (
     <RoleGate role="seller">
       <Page />

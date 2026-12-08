@@ -220,7 +220,7 @@ function AccessPage() {
     ? [currentRequest, ...requests.filter((request) => request.id !== currentRequest.id)]
     : requests;
   const upiLink = ACCESS_PAYMENT_UPI_ID
-    ? `upi://pay?pa=${encodeURIComponent(ACCESS_PAYMENT_UPI_ID)}&pn=${encodeURIComponent("Agri on Hands")}&am=${ACCESS_AMOUNT_INR}&cu=INR&tn=${encodeURIComponent("7-day website access")}`
+    ? `upi://pay?pa=${encodeURIComponent(ACCESS_PAYMENT_UPI_ID)}&am=${ACCESS_AMOUNT_INR}&cu=INR&tn=${encodeURIComponent("7-day website access")}`
     : null;
 
   return (

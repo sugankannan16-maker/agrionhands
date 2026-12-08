@@ -8,6 +8,16 @@ import { EmptyState, Panel, ProductImage, inr, type Product } from "@/components
 import { logActivity } from "@/lib/activity";
 
 export const Route = createFileRoute("/_authenticated/market/checkout/$id")({
+  head: () => ({
+    meta: [
+      { title: "Crop Checkout — Agri on Hands" },
+      { name: "description", content: "Confirm crop quantity, delivery details and the order total before completing your marketplace checkout." },
+      { property: "og:title", content: "Crop Checkout — Agri on Hands" },
+      { property: "og:description", content: "Review crop details and order total at checkout." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Page,
 });
 

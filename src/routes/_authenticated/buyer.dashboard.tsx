@@ -6,6 +6,16 @@ import { ModuleLayout } from "@/components/shop/ModuleLayout";
 import { Panel, ProductCard, StatCard, inr, useCart, useWishlist, type Product } from "@/components/shop/shop";
 
 export const Route = createFileRoute("/_authenticated/buyer/dashboard")({
+  head: () => ({
+    meta: [
+      { title: "Buyer Dashboard — Agri on Hands" },
+      { name: "description", content: "See your cart, saved crops, orders and recent farm listings in your Agri on Hands buyer dashboard." },
+      { property: "og:title", content: "Buyer Dashboard — Agri on Hands" },
+      { property: "og:description", content: "Your crop shopping activity and fresh listings at a glance." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: () => (
     <RoleGate role="buyer">
       <Page />
