@@ -80,6 +80,7 @@ const accessCopy = {
     request: "Latest request",
     history: "Recent requests",
     pending: "Waiting for bank-record check",
+    alreadyPending: "You already have a payment request waiting for review. You can send another request after it is reviewed.",
     successful: "Verified",
     failed: "Not verified",
     ref: "Reference",
@@ -108,6 +109,7 @@ const accessCopy = {
     request: "சமீபத்திய கோரிக்கை",
     history: "சமீபத்திய கோரிக்கைகள்",
     pending: "வங்கி பதிவுடன் சரிபார்க்கப்படுகிறது",
+    alreadyPending: "உங்கள் பணம் செலுத்திய கோரிக்கை மதிப்பாய்வுக்காக காத்திருக்கிறது. அது முடிந்த பிறகு புதிய கோரிக்கையை அனுப்பலாம்.",
     successful: "சரிபார்க்கப்பட்டது",
     failed: "சரிபார்க்கப்படவில்லை",
     ref: "குறிப்பு எண்",
@@ -136,6 +138,7 @@ const accessCopy = {
     request: "नवीनतम अनुरोध",
     history: "हाल के अनुरोध",
     pending: "बैंक रिकॉर्ड की जाँच बाकी है",
+    alreadyPending: "आपका भुगतान अनुरोध जाँच के लिए लंबित है। इसकी समीक्षा के बाद नया अनुरोध भेज सकते हैं।",
     successful: "सत्यापित",
     failed: "सत्यापित नहीं",
     ref: "संदर्भ नंबर",
@@ -219,6 +222,7 @@ function AccessPage() {
   const visibleRequests = currentRequest
     ? [currentRequest, ...requests.filter((request) => request.id !== currentRequest.id)]
     : requests;
+  const pendingRequest = visibleRequests.find((request) => request.status === "pending");
   const upiLink = ACCESS_PAYMENT_UPI_ID
     ? `upi://pay?pa=${encodeURIComponent(ACCESS_PAYMENT_UPI_ID)}&am=${ACCESS_AMOUNT_INR}&cu=INR&tn=${encodeURIComponent("7-day website access")}`
     : null;
@@ -264,35 +268,39 @@ function AccessPage() {
         <section className="glass rounded-3xl p-5 md:p-7">
           <h2 className="text-lg font-semibold text-grass-900">{copy.utr}</h2>
           <p className="mt-2 text-sm leading-relaxed text-grass-700">{copy.utrHint}</p>
-          <form onSubmit={submitRequest} className="mt-5 space-y-4">
-            <label className="block text-sm font-medium text-grass-800" htmlFor="access-utr">
-              {copy.utr}
-              <Input
-                id="access-utr"
-                required
-                minLength={6}
-                maxLength={80}
-                value={utr}
-                onChange={(event) => setUtr(event.target.value)}
-                className="mt-1.5 border-grass-800/15 bg-white/80"
-                autoComplete="off"
-              />
-            </label>
-            <label className="block text-sm font-medium text-grass-800" htmlFor="access-receipt">
-              {copy.proof}
-              <Input
-                id="access-receipt"
-                type="file"
-                accept="image/jpeg,image/png,image/webp"
-                onChange={(event) => setReceipt(event.target.files?.[0] ?? null)}
-                className="mt-1.5 h-auto min-h-10 border-grass-800/15 bg-white/80 py-2"
-              />
-            </label>
-            {notice && <p role={noticeIsError ? "alert" : "status"} className={`text-sm ${noticeIsError ? "text-destructive" : "text-grass-800"}`}>{notice}</p>}
-            <Button type="submit" disabled={busy} className="w-full rounded-full bg-grass-800 text-grass-50 hover:bg-grass-900">
-              {busy ? copy.submitting : copy.submit}
-            </Button>
-          </form>
+          {pendingRequest ? (
+            <p role="status" className="mt-5 rounded-2xl bg-sun-500/15 p-4 text-sm leading-relaxed text-grass-900">{copy.alreadyPending}</p>
+          ) : (
+            <form onSubmit={submitRequest} className="mt-5 space-y-4">
+              <label className="block text-sm font-medium text-grass-800" htmlFor="access-utr">
+                {copy.utr}
+                <Input
+                  id="access-utr"
+                  required
+                  minLength={6}
+                  maxLength={80}
+                  value={utr}
+                  onChange={(event) => setUtr(event.target.value)}
+                  className="mt-1.5 border-grass-800/15 bg-white/80"
+                  autoComplete="off"
+                />
+              </label>
+              <label className="block text-sm font-medium text-grass-800" htmlFor="access-receipt">
+                {copy.proof}
+                <Input
+                  id="access-receipt"
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  onChange={(event) => setReceipt(event.target.files?.[0] ?? null)}
+                  className="mt-1.5 h-auto min-h-10 border-grass-800/15 bg-white/80 py-2"
+                />
+              </label>
+              {notice && <p role={noticeIsError ? "alert" : "status"} className={`text-sm ${noticeIsError ? "text-destructive" : "text-grass-800"}`}>{notice}</p>}
+              <Button type="submit" disabled={busy} className="w-full rounded-full bg-grass-800 text-grass-50 hover:bg-grass-900">
+                {busy ? copy.submitting : copy.submit}
+              </Button>
+            </form>
+          )}
         </section>
       </div>
 

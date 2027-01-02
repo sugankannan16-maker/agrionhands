@@ -59,6 +59,28 @@ export default function CameraCapture() {
     setAnalysis(null);
     setAnalysisError(null);
     setProgress(0);
+
+    const { data: authData, error: authError } = await supabase.auth.getUser();
+    const currentUser = authData.user ?? user;
+    if (authError || !currentUser) {
+      stopStream();
+      setPhase("error");
+      setMessage("Please sign in before opening the field camera.");
+      setOpen(false);
+      navigate({ to: "/auth/buyer-login" });
+      return;
+    }
+
+    const { data: hasAccess, error: accessError } = await supabase.rpc("has_current_access");
+    if (accessError || !hasAccess) {
+      stopStream();
+      setPhase("error");
+      setMessage(accessError ? "Could not check your access. Please try again." : "A current weekly access pass is needed to save field photos.");
+      setOpen(false);
+      if (!accessError) navigate({ to: "/access" });
+      return;
+    }
+
     void getPosition().then((p) => p && setCoords({ lat: p.coords.latitude, lng: p.coords.longitude }));
     try {
       const stream = await navigator.mediaDevices.getUserMedia({
@@ -75,7 +97,7 @@ export default function CameraCapture() {
       setPhase("error");
       setMessage("Camera permission denied or unavailable on this device.");
     }
-  }, []);
+  }, [navigate, stopStream, user]);
 
   useEffect(() => {
     if (open) void start();
@@ -88,9 +110,22 @@ export default function CameraCapture() {
       if (!user) {
         setPhase("error");
         setMessage("Please sign in to save photos to your history.");
+        setOpen(false);
+        navigate({ to: "/auth/buyer-login" });
       }
       return;
     }
+
+    const { data: hasAccess, error: accessError } = await supabase.rpc("has_current_access");
+    if (accessError || !hasAccess) {
+      stopStream();
+      setPhase("error");
+      setMessage(accessError ? "Could not check your access. Please try again." : "Your access pass has expired. Renew access before saving a field photo.");
+      setOpen(false);
+      if (!accessError) navigate({ to: "/access" });
+      return;
+    }
+
     const canvas = document.createElement("canvas");
     canvas.width = video.videoWidth || 1280;
     canvas.height = video.videoHeight || 720;
